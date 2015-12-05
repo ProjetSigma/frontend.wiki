@@ -1,4 +1,4 @@
-#Angular2 subtitlities
+#Angular2 subtleties
 
 A few tips to prevent headaches when confronted to common Angular2 errors...
 
