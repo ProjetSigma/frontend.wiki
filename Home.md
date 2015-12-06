@@ -1,10 +1,10 @@
 # ProjetSigma-frontend
 
-The client for Sigma is made in Angular2 (currently the latest alpha release). It uses Typescript for declaring Angular2 classes.
+The client for Sigma is made with Angular2 (currently the latest alpha release). It uses Typescript for declaring Angular2 classes.
 
 ## Structure
 
-We use a distinction between components and services to structure the files. A component is used to display something on a prt of a web page, whereas a service provides information to the components or is used for client internal mechanism.
+We use a distinction between components and services to structure the files. A component is used to display something on a part of a web page, whereas a service provides information to the components or is used for client internal mechanism.
 
 The file tree is in the `app/` folder: 
 * `components/`
