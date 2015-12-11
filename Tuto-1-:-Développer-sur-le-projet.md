@@ -54,7 +54,7 @@ Regarder la partie 2.a. de : http://br.ntag.fr/angular/#/cours?scrollTo=ng-intro
 Dans Angular, tout est **component**.
 
 Composant minimal :
-```
+```TypeScript
 @Component({
 })
 export class NomDuComposant {
@@ -64,7 +64,7 @@ export class NomDuComposant {
 On va distinguer deux sortes de composants : ceux qui affichent des choses, qu'on peut aussi appeler **directives** et qui vont dans le dossier `components/` ; et les services qui n'affichent rien.
 
 Un exemple de directive :
-```
+```TypeScript
 @Component({
     selector: 'users-list', // Le nom de la directive
     templateUrl: './components/users-list/users-list.html', // Le template
@@ -79,7 +79,7 @@ Si une autre directive "importe" `UserListComponent` et met dans son template `<
 
 
 Un exemple de service :
-```
+```TypeScript
 @Component({
     providers: [Http, HTTP_PROVIDERS]
 })
