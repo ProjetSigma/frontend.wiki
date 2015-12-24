@@ -65,10 +65,10 @@ Au niveau de la directive `routerLink`, on peut aussi passer des paramètres ave
 #Routes imbriquées
 
 Il est possible de générer des routes imbriquées, par exemple : 
-*`/user`
-*`/user/:id`
-*`/user/add`
-*`/user/:id/edit`
+* `/user`
+* `/user/:id`
+* `/user/add`
+* `/user/:id/edit`
 
 Pour cela, il faut commencer par spécifier lors de la définition de la route `/user` qu'elle pourra être "complétée". On note cela avec des points de suspension :
 ```typescript
