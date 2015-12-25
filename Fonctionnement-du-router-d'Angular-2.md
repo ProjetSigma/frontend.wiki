@@ -1,3 +1,5 @@
+Pour la documentation officielle (et exhaustive ?), voir la [documentation Angular](https://angular.io/docs/ts/latest/guide/router.html).
+
 Le fonctionnement du routeur d'Angular 2 est complètement différent de celui d'AngularJS (version 1). Il s'inspire de `ui-router` mais la présentation est différente également. 
 
 Cette page devra être complétée au fur et à mesure du développement, quand l'utilisation que nous ferons du routeur se complexifiera.
@@ -14,7 +16,7 @@ Les routes accessibles dans un composant se configurent avec l'annotation `@Rout
 ])
 export class MyCmp {}
 ```
-Le paramètre `useAsDefault` est facultatif. Il est recommandé par la documentation d'Angular de noter le paramètre `as` en CamelCase. 
+Le paramètre `useAsDefault` est facultatif. Il est recommandé par la documentation d'Angular de noter le paramètre `as` en PascalCase. 
 
 
 #Utilisation du router dans les templates
