@@ -4,7 +4,7 @@ The client de Sigma utilise Angular2 (actuellement sa version bêta) et le langa
 
 ## Structure
 
-On fait ici une distinction sur la nature des composants : les _components_ ont pour but de gérer l'affichage d'une portion du site tandis que les _services_ ont pour but de fournir les données affichées aux _composants_.
+On fait ici une distinction sur la nature des composants : les _components_ ont pour but de gérer l'affichage d'une portion du site tandis que les _services_ ont pour but de fournir les données affichées aux _components_.
 
 Voici donc la structure de fichiers à respecter dans le dossier `app` : 
 
