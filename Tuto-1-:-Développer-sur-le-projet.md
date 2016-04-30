@@ -53,7 +53,7 @@ Par exemple, `login-form/` correspond au formulaire de connexion, `menu-bar/` co
 Chaque composant a un **template** dans un fichier `.html` qui correspond à ce qu'on affiche, et un fichier `.ts` qui permet de **définir le composant**, ses dépendances, et de le relier aux **services**. Éventuellement, un fichier `.scss` contient le CSS du composant.
 
 Il y a dans le `src/` des dossiers spéciaux :
-*`assets/` contient des fichiers statiques comme des images.
+* `assets/` contient des fichiers statiques comme des images.
 * `services/` : dans un site on ne fait pas qu'afficher des choses, il y a aussi un peu de logique, des échanges de données avec un serveur etc... Toutes ces choses qui ne sont pas directement liées à l'affichage sont dans ce dossier et sont appelées des `services`. Les composants dans le dossier `src/` font appel à ces services pour par exemple récupérer des données.  On voit que `services/users/` contient trois fichiers, qui correspondent chacun à un service. `services/users/auth-service.ts` s'occupe par exemple de gérer la connexion. Et on peut voir que `components/users-list/users-list.ts` utilise le service `AuthService`.
 
 # Angular
