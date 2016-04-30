@@ -7,17 +7,33 @@ Il est aussi nécessaire d'avoir un éditeur de texte récent, par exemple Atom 
 
 ## Installation
 
-Celle-ci peut être relativement longue et prendre 300 - 400 Mo.
+Celle-ci peut être relativement longue et prendre 300 - 400 Mo. Elle se fait en ligne de commande depuis le répertoire où se trouve le `frontend` : 
+
 ```
 git clone git@github.com:ProjetSigma/frontend.git
 cd frontend
+```
+
+ On utilise d'abord le _package manager_ de Node.js, `npm`, pour installer le module de compilation de **Typescript** globalement : 
+
+```bash
+npm install -g ts-node
+```
+
+Afin de détecter les erreurs de syntaxe dans le code Sass, il faut installer le package Ruby [scss-lint](https://github.com/brigade/scss-lint). Une fois Ruby et son gestionnaire de paquets `gem` installés, on peut installer `scss-lint` dans un répertoire où l'on dispose des droits d'écriture, par exemple en entrant la commande : 
+
+```bash
+sudo gem install -n /usr/local/bin scss_lint
+```
+
+Ensuite, on installe toutes les autres dépendances avec : 
+
+```
 npm install
 ```
 
 ## Vérification
 Pour vérifier que le projet a bien été installé, on lance `npm start` depuis le dossier `frontend`. Cela doit ouvrir un navigateur avec la page d'accueil.
-
-
 
 # Organisation
 
@@ -31,17 +47,14 @@ Pour le design on utilise le langage **SASS** qui est ensuite compilé par `gulp
 
 ## Organisation
 
-On regarde maintenant uniquement le dossier `app/`.
+On regarde maintenant uniquement le dossier `src/`. Chaque page, ou chaque partie d'une page du site (un menu, une liste d'utilisateurs, le formulaire de connexion, la page d'un groupe) est un **composant** et a son dossier dans `components`.  
 
-`assets/` contient des fichiers statiques comme des images.
+Par exemple, `login-form/` correspond au formulaire de connexion, `menu-bar/` correspond au menu de gauche, `users/users-list/` correspond à l'affichage de la liste de tous les utilisateurs.  
+Chaque composant a un **template** dans un fichier `.html` qui correspond à ce qu'on affiche, et un fichier `.ts` qui permet de **définir le composant**, ses dépendances, et de le relier aux **services**. Éventuellement, un fichier `.scss` contient le CSS du composant.
 
-`components/` : chaque page, ou chaque partie d'une page du site (un menu, une liste d'utilisateurs, le formulaire de connexion, la page d'un groupe) est un **composant** et a son dossier dans `components`.  
-Par exemple, `components/login-form/` correspond au formulaire de connexion, `components/menu-bar/` correspond au menu de gauche, `components/users-list/` correspond à l'affichage de la liste de tous les utilisateurs.  
-Chaque composant a un **template** dans un fichier `.html` qui correspond à ce qu'on affiche, et un fichier `.ts` qui permet de **définir le composant**, ses dépendances, et de le relier aux **services**.
-
-`services/` : dans un site on ne fait pas qu'afficher des choses, il y a aussi un peu de logique, des échanges de données avec un serveur etc... Toutes ces choses qui ne sont pas directement liées à l'affichage sont dans ce dossier et sont appelées des `services`. Les composants dans le dossier `components/` font appel à ces services pour par exemple récupérer des données.  
-On voit que `services/users/` contient trois fichiers, qui correspondent chacun à un service. `services/users/auth-service.ts` s'occupe par exemple de gérer la connexion. Et on peut voir que `components/users-list/users-list.ts` utilise le service `AuthService`.
-
+Il y a dans le `src/` des dossiers spéciaux :
+*`assets/` contient des fichiers statiques comme des images.
+* `services/` : dans un site on ne fait pas qu'afficher des choses, il y a aussi un peu de logique, des échanges de données avec un serveur etc... Toutes ces choses qui ne sont pas directement liées à l'affichage sont dans ce dossier et sont appelées des `services`. Les composants dans le dossier `src/` font appel à ces services pour par exemple récupérer des données.  On voit que `services/users/` contient trois fichiers, qui correspondent chacun à un service. `services/users/auth-service.ts` s'occupe par exemple de gérer la connexion. Et on peut voir que `components/users-list/users-list.ts` utilise le service `AuthService`.
 
 # Angular
 
