@@ -9,13 +9,17 @@ On fait ici une distinction sur la nature des composants : les _components_ ont 
 Voici donc la structure de fichiers à respecter dans le dossier `src` : 
 
 * `component_name/`
+  * `subcomponent_name/`
+    * ...
   * `component_name.ts` (the Angular2 class)
   * `component_name.html` (the associated template)
 * `shared/`
   * `assets/`
-  * `services`
+  * `services/`
     * `group_of_services/`
       * `service.ts`
+  * `resources/`
+    * `api_resource_1.ts` (definition class of an API resource, with its proper schema, actions, etc.)
 
 ##Conventions
 
