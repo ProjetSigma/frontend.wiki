@@ -2,6 +2,8 @@
 
 The client de Sigma utilise Angular2 (actuellement sa version bêta) et le langage Typescript.
 
+Pour l'installation du projet et pour commencer à travailler dessus, suivre le [tutoriel d'installation](https://github.com/ProjetSigma/frontend/wiki/Tuto-:-commencer-à-développer-sur-le-projet) !
+
 ## Structure
 
 On fait ici une distinction sur la nature des composants : les _components_ ont pour but de gérer l'affichage d'une portion du site tandis que les _services_ ont pour but de fournir les données affichées aux _components_.
