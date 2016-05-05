@@ -20,12 +20,6 @@ cd frontend
 npm install -g ts-node
 ```
 
-Afin de détecter les erreurs de syntaxe dans le code Sass, il faut installer le package Ruby [scss-lint](https://github.com/brigade/scss-lint). Une fois Ruby et son gestionnaire de paquets `gem` installés, on peut installer `scss-lint` dans un répertoire où l'on dispose des droits d'écriture, par exemple en entrant la commande : 
-
-```bash
-sudo gem install -n /usr/local/bin scss_lint
-```
-
 Ensuite, on installe toutes les autres dépendances avec : 
 
 ```
@@ -52,9 +46,10 @@ On regarde maintenant uniquement le dossier `src/`. Chaque page, ou chaque parti
 Par exemple, `login-form/` correspond au formulaire de connexion, `menu-bar/` correspond au menu de gauche, `users/users-list/` correspond à l'affichage de la liste de tous les utilisateurs.  
 Chaque composant a un **template** dans un fichier `.html` qui correspond à ce qu'on affiche, et un fichier `.ts` qui permet de **définir le composant**, ses dépendances, et de le relier aux **services**. Éventuellement, un fichier `.scss` contient le CSS du composant.
 
-Il y a dans le `src/` des dossiers spéciaux :
+Il y a dans le `src/` un dossier spécial : `shared/`. Il contient plusieurs sous-dossiers :
 * `assets/` contient des fichiers statiques comme des images.
-* `services/` : dans un site on ne fait pas qu'afficher des choses, il y a aussi un peu de logique, des échanges de données avec un serveur etc... Toutes ces choses qui ne sont pas directement liées à l'affichage sont dans ce dossier et sont appelées des `services`. Les composants dans le dossier `src/` font appel à ces services pour par exemple récupérer des données.  On voit que `services/users/` contient trois fichiers, qui correspondent chacun à un service. `services/users/auth-service.ts` s'occupe par exemple de gérer la connexion. Et on peut voir que `components/users-list/users-list.ts` utilise le service `AuthService`.
+* `services/` : dans un site on ne fait pas qu'afficher des choses, il y a aussi un peu de logique, des échanges de données avec un serveur etc... Toutes ces choses qui ne sont pas directement liées à l'affichage sont dans ce dossier et sont appelées des `services`. Les composants dans le dossier `src/` font appel à ces services pour par exemple récupérer des données. `services/auth-service.ts` s'occupe par exemple de gérer la connexion, et on peut voir que `components/users-list/users-list.ts` utilise le service `AuthService`. Le fichier `services/api-service.ts` contient le service `APIService` qui interagit avec l'API Rest du serveur.
+* `resources/` : chaque ressource servie par l'API Rest est également définie côté client dans un fichier placé dans ce dossier. Par exemple, les utilisateurs sont des ressources de type `User`, définie dans le fichier `resources/user.ts`. Un tel fichier contient également les définitions des relations entre ressources ou les actions non CRUD permises par l'API Rest.
 
 # Angular
 
