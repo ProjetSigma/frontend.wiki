@@ -26,6 +26,8 @@ Cette fonction renvoie un objet de type `JSData.utils.Promise`. On peut donc uti
 
 #Classes, relations
 
+##Définitions
+
 Dans les fichiers du dossier `src/shared/resources` sont définies les classes des objets de JS-Data. On peut voir que ces objets contiennent plus de champs que ceux fournis par le backend ; en effet, JS-Data permet de relier les objets entre eux. Par exemple, dans `user.ts` on a : 
 ```[json]
 hasMany: {
@@ -45,3 +47,15 @@ belongsTo: {
 }
 ```
 Dans le champ local `membership.group` va figurer l'objet de la classe `User` dont l'id est stocké dans le champ `membership.user_id`.
+
+##Utilisation
+
+Ces liens entre objets s'utilisent d'une manière assez particulière. Cela se comprend mieux sur un exemple. Sur la page du profil d'un utilisateur, le composant `ProfileDisplayComponent` qui reçoit en `@Input` un objet de la classe `User` va immédiatement chercher tous les `Membership`s de cet `user`. Lorsque ces `Membership`s arrivent dans le `DataStore`, ils sont liés directement et arrivent dans le champ `user.memberships`. Chaque `Membership` a un groupe `membership.group` qui  est automatiquement lié (grâce au champ `membershipgroup_id`) mais pour qu'il soit lié au bon groupe il faut que ce groupe soit dans le DataStore. Ainsi il faut appeler `store.find` pour chercher tous les groupes de l'utilisateur et les ramener dans le `DataStore`. Le code suivant dans `profile-display.ts` se comprend donc : 
+```[typescript]
+this.api.store.findAll('membership',{'user':this.user.id}).then(res => {
+    for (var membership of this.user.memberships) {
+        this.api.store.find('group',membership.group_id);
+    };
+});
+```
+Dans `profile-display.html`, on peut donc accéder aux groupes d'un utilisateur via `user.memberships[...].group`.
